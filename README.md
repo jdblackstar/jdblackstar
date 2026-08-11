@@ -1,3 +1,3 @@
 ### Hi there 👋
 
-Hey! I'm a Data & Infrastructure Engineer in the SF Bay Area, building data pipelines and predictive inventory systems. In my free time, I'm working on [eval harnesses for RL](https://www.github.com/jdblackstar/lab) with stateful multi-turn tooling and deterministic scoring, plus an autograd library called [punytorch](https://www.github.com/jdblackstar/punytorch). ~6 years of production experience across [Everytable](https://www.everytable.com/), [KeeperAI](https://keeperai.com/), and [PNI Sensor](https://www.pnicorp.com/).
+Hey! I'm a Data & Infrastructure Engineer in the SF Bay Area, currently obsessed with evals, RL, and my homelab. I have ~6 years of production experience across my personal consulting & advising, [Everytable](https://www.everytable.com/), [KeeperAI](https://keeperai.com/), and [PNI Sensor](https://www.pnicorp.com/).
