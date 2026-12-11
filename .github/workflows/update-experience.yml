@@ -1,0 +1,47 @@
+name: Update years of experience
+
+on:
+  schedule:
+    # 08:17 UTC on the 1st of every month, just after midnight Pacific.
+    # The README only changes in January; the other runs keep the schedule alive.
+    - cron: "17 8 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  # The year production experience started: the README shows the current year minus this.
+  START_YEAR: 2020
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Update README
+        run: |
+          years=$(( $(date -u +%Y) - START_YEAR ))
+          if ! grep -qE '~[0-9]+ years' README.md; then
+            echo "::error::README.md no longer contains '~N years'; update the pattern in this workflow."
+            exit 1
+          fi
+          sed -i -E "s/~[0-9]+ years/~${years} years/" README.md
+          if git diff --quiet; then
+            echo "README already says ~${years} years."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "docs: update years of experience to ${years}"
+          git push
+
+      # GitHub disables scheduled workflows in public repos after 60 days without
+      # activity. Re-enabling this workflow while it is still active resets that timer.
+      - name: Keep schedule alive
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/update-experience.yml/enable"
